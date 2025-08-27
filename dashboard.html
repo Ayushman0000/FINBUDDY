@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinBuddy — Dashboard</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">💸 FinBuddy <span class="chip">INR · UPI-first</span></div>
+    <nav class="nav">
+      <button id="themeToggle" class="btn ghost">🌓</button>
+      <button id="meBtn" class="btn ghost">🙍</button>
+      <button id="logoutBtn" class="btn">Logout</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <button class="side-link active" data-view="home">🏠 Dashboard</button>
+      <button class="side-link" data-view="add">➕ Add Expense</button>
+      <button class="side-link" data-view="budgets">🎯 Budgets</button>
+      <button class="side-link" data-view="goals">🏆 Goals</button>
+      <button class="side-link" data-view="invoices">🧾 Invoices</button>
+      <button class="side-link" data-view="community">🥇 Community</button>
+      <button class="side-link" data-view="settings">⚙️ Settings</button>
+    </aside>
+
+    <main class="content">
+      <section id="home" class="view active">
+        <div class="grid3">
+          <div class="card stat">
+            <div class="stat-title">This Month Spend</div>
+            <div id="statSpend" class="stat-value">₹0</div>
+          </div>
+          <div class="card stat">
+            <div class="stat-title">Monthly Budget</div>
+            <div id="statBudget" class="stat-value">₹0</div>
+          </div>
+          <div class="card stat">
+            <div class="stat-title">Health Score</div>
+            <div id="statScore" class="stat-value">0/100</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>AI Tip</h3>
+          <p id="aiTip" class="muted">Set a monthly budget to unlock smarter insights.</p>
+        </div>
+
+        <div class="card">
+          <h3>Recent Expenses</h3>
+          <div id="recentExpenses" class="list"></div>
+        </div>
+
+        <div class="card">
+          <h3>Leaderboard</h3>
+          <div id="leaderboard" class="list"></div>
+          <div class="actions">
+            <a class="btn ghost" href="/api/expenses.csv">⬇️ Export CSV</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="add" class="view">
+        <div class="card">
+          <h3>Add Expense</h3>
+          <form id="expenseForm" enctype="multipart/form-data">
+            <div class="grid2">
+              <label>Amount (₹)<input type="number" name="amount" min="0" required></label>
+              <label>Category
+                <select name="category">
+                  <option>Food</option><option>Travel</option><option>Study</option><option>Health</option>
+                  <option>Entertainment</option><option>Bills</option><option>Shopping</option><option>Other</option>
+                </select>
+              </label>
+              <label>Note<input name="note" placeholder="e.g., Zomato lunch"></label>
+              <label>Date<input type="datetime-local" name="date" required></label>
+              <label>Payment
+                <select name="payment_method"><option>UPI</option><option>Paytm</option><option>GPay</option><option>Cash</option><option>Card</option></select>
+              </label>
+              <label>Receipt<input type="file" name="receipt" accept="image/*"></label>
+            </div>
+            <div class="actions">
+              <button class="btn primary" type="submit">Add</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>All Expenses</h3>
+          <div id="allExpenses" class="list"></div>
+        </div>
+      </section>
+
+      <section id="budgets" class="view">
+        <div class="card">
+          <h3>Set Budget</h3>
+          <form id="budgetForm">
+            <div class="grid2">
+              <label>Amount (₹)<input type="number" name="amount" min="0" required value="10000"></label>
+              <label>Period
+                <select name="period"><option>Daily</option><option>Weekly</option><option selected>Monthly</option></select>
+              </label>
+              <label>Start<input type="date" name="start" required></label>
+            </div>
+            <div class="actions"><button class="btn primary">Add</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Active Budgets</h3>
+          <div id="budgetsList" class="list"></div>
+        </div>
+      </section>
+
+      <section id="goals" class="view">
+        <div class="card">
+          <h3>Add Goal</h3>
+          <form id="goalForm">
+            <div class="grid2">
+              <label>Title<input name="title" value="Phone Upgrade" required></label>
+              <label>Target (₹)<input type="number" name="target" min="0" required value="20000"></label>
+              <label>Deadline<input type="date" name="deadline" required></label>
+            </div>
+            <div class="actions"><button class="btn primary">Add Goal</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Your Goals</h3>
+          <div id="goalsList" class="list"></div>
+        </div>
+      </section>
+
+      <section id="invoices" class="view">
+        <div class="card">
+          <h3>New Invoice</h3>
+          <form id="invoiceForm">
+            <div class="grid2">
+              <label>From<textarea name="bill_from" required>You</textarea></label>
+              <label>To<textarea name="bill_to" required>Client Name</textarea></label>
+              <label>Date<input type="date" name="date" required></label>
+            </div>
+            <div id="invoiceItems"></div>
+            <div class="actions">
+              <button type="button" id="addLine" class="btn ghost">+ Add Line</button>
+              <button class="btn primary">Save</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Saved Invoices</h3>
+          <div id="invoicesList" class="list"></div>
+        </div>
+      </section>
+
+      <section id="community" class="view">
+        <div class="card">
+          <h3>Community & Motivation</h3>
+          <p class="muted">Weekly leaderboards among friends (coming soon). Keep your streak going!</p>
+        </div>
+      </section>
+
+      <section id="settings" class="view">
+        <div class="card">
+          <h3>Settings</h3>
+          <p class="muted">Region: India (INR). Dark mode available. Integrations: UPI/Paytm/GPay placeholders.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
